@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スタッキングカード 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 導入エリア：スクロールを促す見出し -->
+  <header class="intro">
+    <h1>スタッキングカード</h1>
+    <p>↓ 下にスクロールするとカードが重なっていきます ↓</p>
+  </header>
+
+  <!-- スタッキングカード全体の親コンテナ（この範囲内でカードが固定される） -->
+  <main class="stack-container">
+    <!-- CSSカスタムプロパティ --index でカードごとの固定位置を少しずつずらす -->
+    <div class="card-wrapper" style="--index: 0;">
+      <article class="card card-1">
+        <span class="card-number">01</span>
+        <h2>Step 1: 要素を固定する</h2>
+        <p>
+          CSS の position: sticky を使うことで、スクロールに合わせてカードが画面の上部にピタッと留まります。
+        </p>
+      </article>
+    </div>
+
+    <div class="card-wrapper" style="--index: 1;">
+      <article class="card card-2">
+        <span class="card-number">02</span>
+        <h2>Step 2: 位置を少しずつずらす</h2>
+        <p>
+          カードごとに固定位置（top）を 24px ずつ下にずらすことで、後ろのカードの上端が少し見えて重なりが分かりやすくなります。
+        </p>
+      </article>
+    </div>
+
+    <div class="card-wrapper" style="--index: 2;">
+      <article class="card card-3">
+        <span class="card-number">03</span>
+        <h2>Step 3: 縮小と暗転で奥行きを出す</h2>
+        <p>
+          次のカードが重なってくる進捗を JavaScript で計算し、後ろのカードを少し小さく・暗くすることで立体感を演出します。
+        </p>
+      </article>
+    </div>
+
+    <div class="card-wrapper" style="--index: 3;">
+      <article class="card card-4">
+        <span class="card-number">04</span>
+        <h2>Step 4: 最後のカードまで完了</h2>
+        <p>
+          すべてのカードが重なり終わると、親コンテナの終端に合わせてまとまったまま上へスクロールアウトします。
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <!-- 終了エリア：カードの重なりが終わったあとの余白 -->
+  <footer class="outro">
+    <p>最後までスクロールしました</p>
+    <a href="../index.html">目次に戻る</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

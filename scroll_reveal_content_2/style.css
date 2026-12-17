@@ -1,0 +1,29 @@
+@charset "UTF-8";
+
+/* ぼかし画像をくっきり表示 */
+.blur-img {
+  opacity: 0;
+  transition: 1s ease-in-out;
+  filter: blur(20px);
+  translate: 100px;
+  
+  &.show {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0;
+  }
+}
+
+
+/* 基本スタイル */
+h1 {
+  text-align: center;
+  margin: 50vh 0;
+}
+
+img {
+  display: block;
+  margin: 0 auto 6rem;
+  max-width: 400px;
+  height: auto;
+}

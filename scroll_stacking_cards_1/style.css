@@ -1,0 +1,125 @@
+@charset "utf-8";
+
+/* 全体の基本リセット */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background-color: #f3f5f9;
+  color: #222222;
+  line-height: 1.7;
+}
+
+/* 導入エリア */
+.intro {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.intro h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.intro p {
+  color: #555555;
+}
+
+/* スタッキングカードの親コンテナ */
+/* 注意: 親要素に overflow: hidden を付けると position: sticky が効かなくなるため指定しない */
+.stack-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 15vh;
+}
+
+/* 固定表示を担当する外枠 */
+.card-wrapper {
+  position: sticky;
+  /* --index (0, 1, 2, 3) に応じて固定位置を 24px ずつ下げる */
+  top: calc(80px + var(--index) * 24px);
+  /* 次のカードが来るまでのスクロール余白 */
+  margin-bottom: 35vh;
+}
+
+/* 最後のカードの下には余分な余白を付けない */
+.card-wrapper:last-child {
+  margin-bottom: 0;
+}
+
+/* 縮小・暗転アニメーションを担当するカード本体 */
+.card {
+  height: 60vh;
+  min-height: 320px;
+  max-height: 420px;
+  border-radius: 24px;
+  padding: 40px;
+  color: #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* 上端中央を基準に縮小させることで、重なり幅がきれいに揃う */
+  transform-origin: center top;
+  will-change: transform, filter;
+}
+
+.card-number {
+  font-size: 0.9rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.card p {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/* 各カードの背景グラデーション */
+.card-1 {
+  background: linear-gradient(135deg, #2b5876, #4e4376);
+}
+
+.card-2 {
+  background: linear-gradient(135deg, #134e5e, #71b280);
+}
+
+.card-3 {
+  background: linear-gradient(135deg, #cb356b, #bd3f32);
+}
+
+.card-4 {
+  background: linear-gradient(135deg, #373b44, #4286f4);
+}
+
+/* 終了エリア */
+.outro {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: #555555;
+}
+
+.outro a {
+  color: #2b5876;
+  text-decoration: underline;
+}
